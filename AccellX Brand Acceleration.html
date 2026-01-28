@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccellX - Brand Acceleration Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #003d7a;
+            --secondary-blue: #00509e;
+            --accent-orange: #ff8c00;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.8s ease-out;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-blue);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            text-decoration: none;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-orange);
+        }
+
+        .cta-button {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .cta-button:hover {
+            background-color: #e67e00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 4rem 2rem;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .primary-btn:hover {
+            background-color: #e67e00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--accent-orange);
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--accent-orange);
+            transform: translateY(-2px);
+        }
+
+        @media (min-width: 768px) {
+            .primary-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .secondary-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 2.5rem 1rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-blue);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .section-container {
+                padding: 0 2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 3rem;
+            }
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: var(--accent-orange);
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Pillars Section */
+        .pillars {
+            background-color: var(--light-bg);
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .pillar-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .pillar-item {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .pillar-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .pillar-item:hover .pillar-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        @media (min-width: 768px) {
+            .pillar-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Process Timeline */
+        .process-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .process-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+        }
+
+        .process-step {
+            background-color: var(--white);
+            border-left: 4px solid var(--accent-orange);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 1024px) {
+            .process-step {
+                padding: 2rem;
+            }
+        }
+
+        .step-number {
+            font-size: 2rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-title {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .step-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+        }
+
+        .portfolio-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-item.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .portfolio-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .portfolio-header:hover::before {
+            left: 100%;
+        }
+
+        .portfolio-header h3 {
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+            max-height: 300px;
+            overflow: hidden;
+            transition: all 0.4s ease-out;
+        }
+
+        .portfolio-item.expanded .portfolio-content {
+            max-height: 600px;
+        }
+
+        .portfolio-category {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s;
+            animation: slideInDown 0.5s ease-out;
+        }
+
+        .portfolio-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-item.expanded .portfolio-metrics {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .metric {
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            background-color: rgba(255, 140, 0, 0.05);
+        }
+
+        .metric:hover {
+            background-color: rgba(255, 140, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .metric-value {
+            color: var(--accent-orange);
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .metric:hover .metric-value {
+            font-size: 1.5rem;
+        }
+
+        .metric-label {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .expand-toggle {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem;
+            background-color: rgba(255, 140, 0, 0.1);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .expand-toggle:hover {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .success-badge {
+            display: inline-block;
+            background-color: rgba(37, 211, 102, 0.1);
+            color: #25d366;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+
+        .portfolio-content p {
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        @media (min-width: 768px) {
+            .contact-section {
+                padding: 3rem 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-info h3 {
+                margin-bottom: 1.5rem;
+                font-size: 1.5rem;
+            }
+        }
+
+        .contact-item {
+            margin-bottom: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .contact-icon {
+            color: var(--accent-orange);
+            font-size: 1.3rem;
+            min-width: 30px;
+        }
+
+        .contact-item p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-item p {
+                font-size: 1rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            font-family: inherit;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--white);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            background-color: rgba(255,255,255,0.2);
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background-color: #e67e00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-blue);
+                padding: 1rem;
+                gap: 0;
+                animation: slideInLeft 0.3s ease-out;
+            }
+
+            .nav-menu a {
+                padding: 0.5rem 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                display: block;
+            }
+
+            .pillar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-top: 3px solid var(--accent-orange);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            footer {
+                padding: 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .footer-links {
+                gap: 2rem;
+            }
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .footer-links a {
+                font-size: 1rem;
+            }
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: flex;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Backstory Section */
+        .backstory-section {
+            background: linear-gradient(135deg, rgba(0, 61, 122, 0.95) 0%, rgba(0, 80, 158, 0.95) 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+        }
+
+        .backstory-content {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .backstory-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            position: relative;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-orange);
+            border-radius: 50%;
+            border: 3px solid var(--primary-blue);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 12px;
+            width: 2px;
+            height: 50px;
+            background-color: var(--accent-orange);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        .timeline-text {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* About Page Styles */
+        .about-section {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .about-text {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .about-text h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .about-features li {
+            padding: 0.8rem 0;
+            color: var(--text-light);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-features li::before {
+            content: '✓';
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .about-image {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Stats Counter */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .stat-box {
+            background-color: var(--white);
+            border: 2px solid var(--accent-orange);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            animation: scaleIn 0.8s ease-out;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Service Cards Enhancement */
+        .service-highlight {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.05) 0%, rgba(0, 61, 122, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-orange);
+            margin: 2rem 0;
+        }
+
+        .service-highlight h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-grid-2col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .service-grid-2col {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        /* Responsive Text */
+        ul li {
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            ul li {
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader {
+            display: none;
+            border: 4px solid var(--light-bg);
+            border-top: 4px solid var(--accent-orange);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Portfolio Expand/Collapse Toggle
+        function togglePortfolioExpand(element) {
+            const portfolioItem = element.closest('.portfolio-item');
+            const allItems = document.querySelectorAll('.portfolio-item');
+            
+            // Close all other items
+            allItems.forEach(item => {
+                if (item !== portfolioItem) {
+                    item.classList.remove('expanded');
+                }
+            });
+            
+            // Toggle current item
+            portfolioItem.classList.toggle('expanded');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[onclick^="showPage"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('onclick')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Metric counter animation
+        function animateMetrics() {
+            const metrics = document.querySelectorAll('.metric-value');
+            metrics.forEach(metric => {
+                metric.addEventListener('mouseenter', function() {
+                    this.style.animation = 'pulse 0.6s ease-out';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 600);
+                });
+            });
+        }
+
+        // Initialize animations when portfolio page loads
+        document.addEventListener('DOMContentLoaded', animateMetrics);
+    </script>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a class="logo" onclick="showPage('home')">AccellX</a>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('portfolio')">Portfolio</a></li>
+                <li><a onclick="showPage('contact')" class="cta-button">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Accelerating Digital-First Brands to the Next Orbit</h1>
+                <p>AccellX is a tech-driven brand acceleration services platform helping D2C and retail brands scale profitably across marketplaces and direct-to-consumer channels.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/919324090425?text=Hi%20AccellX%2C%20I%20want%20to%20discuss%20my%20brand%20growth" class="primary-btn">Partner With Us</a>
+                    <a onclick="showPage('portfolio')" class="secondary-btn" style="cursor: pointer;">See Our Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credibility Strip -->
+        <section style="background-color: var(--light-bg); padding: 1.5rem 1rem; text-align: center;">
+            <div class="section-container">
+                <p style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 1rem; animation: fadeInUp 0.8s ease-out;">Trusted by ambitious founders across multiple categories</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; animation: fadeInUp 0.8s ease-out 0.2s backwards;">📦 Fashion | 💄 Beauty | 🏠 Home & Living | 👕 Apparel | 💪 Wellness | 🌍 Export & Distribution</p>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="pillars">
+            <div class="section-container">
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-subtitle">Your end-to-end brand acceleration services</p>
+                
+                <div class="pillar-grid">
+                    <div class="pillar-item">
+                        <div class="pillar-icon">💼</div>
+                        <h3 style="color: var(--primary-blue);">Strategic Consulting</h3>
+                        <p style="color: var(--text-light);">Market research, brand positioning, go-to-market strategy, and business model optimization.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon">🛍️</div>
+                        <h3 style="color: var(--primary-blue);">Omnichannel Growth</h3>
+                        <p style="color: var(--text-light);">D2C platforms, marketplace excellence, retail distribution, and social commerce.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon">🚀</div>
+                        <h3 style="color: var(--primary-blue);">Operations & Scaling</h3>
+                        <p style="color: var(--text-light);">Inventory management, logistics, fulfillment, and export services for global scale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Backstory -->
+        <section class="backstory-section">
+            <div class="section-container">
+                <h2 class="section-title" style="color: var(--white);">Our Story</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">From IP Consulting to Full-Stack Brand Acceleration</p>
+                
+                <div class="backstory-content">
+                    <p style="margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.8;">AccellX was born out of iPro Solutions' deep expertise in brand protection, IP consulting, and business expansion. Since 2017, iPro Solutions has helped 2000+ brands navigate legal, compliance, and strategic challenges. We saw a gap in the market—brands needed more than just legal advice; they needed end-to-end acceleration services.</p>
+                    
+                    <div class="backstory-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2017</div>
+                            <div class="timeline-text"><strong>iPro Solutions Founded</strong><br/>Started with IP consulting and trademark registration expertise. Quickly became a trusted advisor for 2000+ Indian brands.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2019-2021</div>
+                            <div class="timeline-text"><strong>Market Shift Observed</strong><br/>D2C boom hit India. Founders struggled with scaling beyond legal & compliance. Identified opportunity to provide end-to-end services.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2022</div>
+                            <div class="timeline-text"><strong>AccellX Vision Formed</strong><br/>Built team of e-commerce veterans, growth marketers, and operations experts. Launched as a service provider (not an acquirer) model.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2023-2024</div>
+                            <div class="timeline-text"><strong>Scale & Expansion</strong><br/>Helped 50+ brands scale to multi-million revenue. Expanded services to include export, distribution, and AI-driven analytics.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2025</div>
+                            <div class="timeline-text"><strong>Present Day</strong><br/>AccellX is the go-to brand acceleration partner for founders who want growth without losing control. Continued expansion into new markets.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); text-align: center; padding: 2rem 1rem;">
+            <div class="section-container">
+                <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Ready to Accelerate Your Brand?</h2>
+                <p style="margin-bottom: 1.5rem; font-size: 1rem;">Let's discuss your growth potential</p>
+                <a href="https://wa.me/919324090425?text=Hi%20AccellX%2C%20I%20want%20to%20scale%20my%20brand" class="primary-btn">Start Your Journey</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <!-- Hero Section for About -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>About AccellX</h1>
+                <p>Your complete brand acceleration partner—built on decades of expertise, powered by modern services</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about-section">
+            <div class="section-container">
+                <h2 class="section-title">Who We Are</h2>
+                
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Service Provider, Not Acquirer</h3>
+                        <p>AccellX is a tech-enabled services platform providing end-to-end brand acceleration for D2C, omnichannel, and export-focused brands. We partner with founders to scale their brands profitably while maintaining complete control.</p>
+                        <p>Backed by iPro Solutions' 2000+ client relationships since 2017, we combine legal, compliance, and strategic expertise with cutting-edge growth services.</p>
+                        <ul class="about-features">
+                            <li>Founder-First Philosophy</li>
+                            <li>Complete Operational Control</li>
+                            <li>Transparent Partnerships</li>
+                            <li>Results-Driven Services</li>
+                            <li>Global Market Access</li>
+                            <li>Continuous Innovation</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); padding: 2rem; border-radius: 8px; color: var(--white); text-align: center; font-size: 2rem;">
+                            🚀 Building Brands, Not Portfolios
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid" style="margin-top: 3rem;">
+                    <div class="stat-box">
+                        <div class="stat-number">2000+</div>
+                        <div class="stat-label">Brands Served</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Brands Accelerated</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">₹50 Cr+</div>
+                        <div class="stat-label">GMV Managed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section class="pillars">
+            <div class="section-container">
+                <h2 class="section-title">Our Vision & Mission</h2>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>🎯 Our Vision</h3>
+                        <p>Make Indian and global brands category leaders by providing world-class acceleration services and expertise without taking away founder control.</p>
+                    </div>
+                    <div class="card">
+                        <h3>💡 Our Mission</h3>
+                        <p>Provide comprehensive, founder-friendly services to help brands scale profitably while maintaining their vision and independence.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🌟 Core Principles</h3>
+                        <p><strong>Service-First</strong> • <strong>Founder Control</strong> • <strong>Transparency</strong> • <strong>Excellence</strong> • <strong>Innovation</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <!-- Hero Section for Services -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Our Services</h1>
+                <p>Comprehensive solutions across every growth lever for your brand</p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section style="background-color: var(--light-bg);">
+            <div class="section-container">
+                <h2 class="section-title">Full-Stack Services</h2>
+                <p class="section-subtitle">Everything you need to scale your brand globally</p>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <a href="https://wa.me/919324090425?text=Send%20me%20the%20complete%20services%20document%20with%20pricing" class="primary-btn">📥 Download Services Guide</a>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>💼 Strategic Consulting</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>Market analysis & positioning</li>
+                            <li>Go-to-market strategy</li>
+                            <li>Business model optimization</li>
+                            <li>Competitive analysis</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🛒 D2C & Ecommerce</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>Direct-to-consumer platform setup</li>
+                            <li>Shopify & custom store management</li>
+                            <li>Conversion rate optimization</li>
+                            <li>Customer experience design</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🏪 Marketplace Management</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>Amazon, Flipkart, Myntra optimization</li>
+                            <li>Listing & SEO management</li>
+                            <li>Advertising & promotion strategy</li>
+                            <li>Vendor relationship management</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📦 Distribution & Logistics</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>Multi-channel distribution strategy</li>
+                            <li>Warehouse & fulfillment management</li>
+                            <li>Inventory optimization</li>
+                            <li>Last-mile delivery coordination</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🌍 Export & Global Trade</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>Export documentation & compliance</li>
+                            <li>Customs clearance support</li>
+                            <li>International shipping logistics</li>
+                            <li>Global market entry guidance</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Analytics & Operations</h3>
+                        <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                            <li>AI-driven insights & forecasting</li>
+                            <li>Pricing & margin optimization</li>
+                            <li>Performance dashboards</li>
+                            <li>Process automation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Additional Digital Services -->
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e0e0e0;">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 2rem;">Digital Communication & Technology</h3>
+                    <p class="section-subtitle" style="margin-bottom: 2rem;">Integrated communication and tech solutions to amplify your brand reach</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>💬 Bulk SMS & WhatsApp</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>Promotional SMS campaigns</li>
+                                <li>Transactional messaging</li>
+                                <li>WhatsApp Business API</li>
+                                <li>OTP & 2FA verification</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>☎️ Voice & IVR Solutions</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>IVR automation systems</li>
+                                <li>Voice OBD services</li>
+                                <li>Virtual numbers</li>
+                                <li>Toll-free number setup</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>💻 Web & App Development</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>Custom web applications</li>
+                                <li>Mobile app development</li>
+                                <li>API integration services</li>
+                                <li>Cloud solutions</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>🎨 UI/UX & Digital Design</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>User experience design</li>
+                                <li>Interface design</li>
+                                <li>Design systems</li>
+                                <li>User testing & research</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>📈 Digital Marketing</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>SEO optimization</li>
+                                <li>SEM campaigns</li>
+                                <li>Social media marketing</li>
+                                <li>Email campaigns</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>🔗 API Integration</h3>
+                            <ul style="margin-left: 1.2rem; color: var(--text-light); font-size: 0.9rem;">
+                                <li>Third-party integrations</li>
+                                <li>Payment gateway setup</li>
+                                <li>CRM integration</li>
+                                <li>Workflow automation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://wa.me/919324090425?text=Tell%20me%20more%20about%20AccellX%20services" class="primary-btn">Explore All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process -->
+        <section>
+            <div class="section-container">
+                <h2 class="section-title">Our Growth Process</h2>
+                <p class="section-subtitle">A proven playbook for scaling brands from 0 to 100x</p>
+                
+                <div class="process-container">
+                    <div class="process-step">
+                        <div class="step-number">01</div>
+                        <div class="step-title">Diagnose</div>
+                        <div class="step-description">Deep audit of brand, economics, channels and consumer data. We understand your starting point and untapped opportunities.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">02</div>
+                        <div class="step-title">Design</div>
+                        <div class="step-description">Build the growth model with category positioning, pricing strategy, content mix, channel prioritization and unit economics.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">03</div>
+                        <div class="step-title">Deploy</div>
+                        <div class="step-description">Launch integrated growth team across brand, media, marketplaces, tech and ops. Single squad, aligned on KPIs.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">04</div>
+                        <div class="step-title">Scale</div>
+                        <div class="step-description">Expand to new geographies, categories, marketplaces and D2C channels once unit economics are proven and repeatable.</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://wa.me/919324090425?text=I%20want%20to%20start%20a%20project%20with%20AccellX" class="primary-btn">Start Your Journey</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page">
+        <!-- Hero Section for Portfolio -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Our Portfolio</h1>
+                <p>Brands we've scaled to category dominance</p>
+            </div>
+        </section>
+
+        <section style="background-color: var(--light-bg);">
+            <div class="section-container">
+                <h2 class="section-title">Case Studies</h2>
+                <p class="section-subtitle">Real results from brands we've worked with</p>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>StyleHub Apparel</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Fashion</span>
+                            <p><strong>Challenge:</strong> Offline brand struggling with D2C transition</p>
+                            <p><strong>Solution:</strong> Complete brand refresh, marketplace strategy, performance marketing</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+320%</div>
+                                    <div class="metric-label">Revenue Growth</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">-35%</div>
+                                    <div class="metric-label">CAC Reduction</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>GlowBeauty Labs</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Beauty</span>
+                            <p><strong>Challenge:</strong> High CAC, low repeat purchase rate</p>
+                            <p><strong>Solution:</strong> Data-driven audience segmentation, retention ops, content marketing</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+240%</div>
+                                    <div class="metric-label">LTV Improvement</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+180%</div>
+                                    <div class="metric-label">Repeat Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>HomeNest Furnish</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Home & Living</span>
+                            <p><strong>Challenge:</strong> Marketplace-only with inventory risk</p>
+                            <p><strong>Solution:</strong> D2C launch, omnichannel strategy, supply chain optimization</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+450%</div>
+                                    <div class="metric-label">Overall GMV</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+55%</div>
+                                    <div class="metric-label">Margin Lift</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>WellnessMax Supp</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Wellness</span>
+                            <p><strong>Challenge:</strong> Product-market fit found, scaling bottleneck</p>
+                            <p><strong>Solution:</strong> Channel optimization, customer acquisition, ops scaling</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+580%</div>
+                                    <div class="metric-label">Monthly Growth</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+3.2x</div>
+                                    <div class="metric-label">Profitability</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>TrendWear Co</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Apparel</span>
+                            <p><strong>Challenge:</strong> Seasonal dependence, low inventory turns</p>
+                            <p><strong>Solution:</strong> AI-powered forecasting, dynamic pricing, trend analysis</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+210%</div>
+                                    <div class="metric-label">Inventory Turns</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">-28%</div>
+                                    <div class="metric-label">Stockouts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <div class="portfolio-header">
+                            <h3>PureLife Organics</h3>
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Wellness</span>
+                            <p><strong>Challenge:</strong> Premium positioning diluted by discounts</p>
+                            <p><strong>Solution:</strong> Brand elevation, selective distribution, community building</p>
+                            <div class="portfolio-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">+85%</div>
+                                    <div class="metric-label">ASP Increase</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+410%</div>
+                                    <div class="metric-label">Revenue</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://wa.me/919324090425?text=Send%20me%20case%20studies%20for%20my%20category" class="primary-btn">📥 Download Case Studies</a>
+                    <a href="https://wa.me/919324090425?text=I%20want%20to%20discuss%20a%20case%20study%20for%20my%20brand" class="secondary-btn" style="margin-left: 0.5rem;">Schedule a Call</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <!-- Hero Section for Contact -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Let's Work Together</h1>
+                <p>Ready to accelerate your brand? Connect with us today</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="section-container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <p><strong>Mumbai HQ (iPro Solutions)</strong></p>
+                                <p style="font-size: 0.85rem;">102, Ahmed Manor<br/>Mazgaon, Mumbai - 400010<br/>Maharashtra, India</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <p><strong>Bangalore Office</strong></p>
+                                <p style="font-size: 0.85rem;">AccellX, 3rd Floor, Tech Park<br/>Whitefield, Bangalore<br/>Karnataka 560066</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <p><a href="tel:+919324090425" style="color: var(--white); text-decoration: none; font-weight: bold;">+91 93240 90425</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <p><a href="mailto:accellX@iprosolutions.co.in" style="color: var(--white); text-decoration: none;">accellX@iprosolutions.co.in</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <div>
+                                <p><a href="https://wa.me/919324090425?text=Hello%20AccellX%2C%20I%20want%20to%20discuss%20my%20brand%20growth" style="color: var(--white); text-decoration: none; font-weight: bold;">WhatsApp Chat</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Quick Inquiry</h3>
+                        <form onsubmit="handleSubmit(event)">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Name</label>
+                                <input type="text" placeholder="Your brand name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Service Interest</label>
+                                <input type="text" placeholder="e.g., D2C, Export, Distribution" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea placeholder="Tell us about your brand..." rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="form-submit">Send via WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('about')">About</a>
+                <a onclick="showPage('services')">Services</a>
+                <a onclick="showPage('portfolio')">Portfolio</a>
+                <a onclick="showPage('contact')">Contact</a>
+                <a href="https://iprosolutions.co.in" target="_blank">iPro Solutions</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AccellX. A service of iPro Solutions. All rights reserved.</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">📍 102, Ahmed Manor, Mazgaon, Mumbai - 400010 | 📞 +91 93240 90425</p>
+                <p style="font-size: 0.85rem; margin-top: 0.3rem;">Founder-Friendly • Growth-Focused • Your Brand, Your Control</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919324090425?text=Hi%20AccellX%2C%20I%20want%20to%20discuss%20my%20brand%20growth%20potential" class="whatsapp-float" title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                document.getElementById('navMenu').classList.remove('active');
+            }
+        });
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = event.target.querySelector('input[placeholder="Enter your name"]').value;
+            const brand = event.target.querySelector('input[placeholder="Your brand name"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            const phone = event.target.querySelector('input[type="tel"]').value;
+            const service = event.target.querySelector('input[placeholder="e.g., D2C, Export, Distribution"]').value;
+            const message = event.target.querySelector('textarea').value;
+
+            const whatsappMessage = `*New Partnership Inquiry*\n\n*Name:* ${name}\n*Brand:* ${brand}\n*Email:* ${email}\n*Phone:* ${phone}\n*Service Interest:* ${service}\n*Message:* ${message}`;
+
+            const whatsappUrl = `https://wa.me/919324090425?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            window.open(whatsappUrl, '_blank');
+            event.target.reset();
+            alert('Thank you! Your message is being sent via WhatsApp.');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation delay to cards on page load
+        function addAnimationDelays() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            const processSteps = document.querySelectorAll('.process-step');
+            processSteps.forEach((step, index) => {
+                step.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            portfolioItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+
+        // Initial setup
+        addAnimationDelays();
+
+        // Re-add delays when showing a page
+        const originalShowPage = showPage;
+        window.showPage = function(pageName) {
+            originalShowPage(pageName);
+            setTimeout(addAnimationDelays, 100);
+        };
+    </script>
+</body>
+</html>
